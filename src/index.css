@@ -1,0 +1,91 @@
+/*
+ * File: src/index.css
+ * Author: Nipuna Lakruwan
+ * Date: 2026-11-28
+ * Action: Added (new file; previously none)
+ * Description: Global Tailwind CSS v4 styles, Swiss editorial typography classes, soft cool
+ *              lavender-pearl studio backdrop, transparency checkerboard for alpha PNG mode,
+ *              and subtle custom scrollbars for the studio inspector panel.
+ */
+
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft editorial lavender-pearl studio backdrop matching our Swiss design language */
+.studio-backdrop {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(235, 224, 248, 0.92) 0%, transparent 48%),
+    radial-gradient(circle at 86% 22%, rgba(217, 226, 249, 0.88) 0%, transparent 50%),
+    radial-gradient(circle at 50% 88%, rgba(242, 228, 244, 0.86) 0%, transparent 55%),
+    #eeebf4;
+}
+
+/* Transparency checkerboard used when Transparent PNG backdrop mode is selected */
+.alpha-checkerboard {
+  background-color: #f3f2f7;
+  background-image:
+    linear-gradient(45deg, #e1dfea 25%, transparent 25%),
+    linear-gradient(-45deg, #e1dfea 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e1dfea 75%),
+    linear-gradient(-45deg, transparent 75%, #e1dfea 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Subtle custom scrollbars for the floating inspector panel */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 24, 0.14);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 24, 0.28);
+}
+
+@keyframes pulseRing {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.2);
+  }
+}
+
+.animate-rec-dot {
+  animation: pulseRing 1.2s ease-in-out infinite;
+}
